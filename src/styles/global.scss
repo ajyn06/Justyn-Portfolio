@@ -14,6 +14,9 @@
   --toggle-bg: rgba(255, 255, 255, 0.06);
   --divider-color: rgba(255, 255, 255, 0.25);
   --gradient-circle-opacity: 0.65;
+  --accent-text: #ff6b5e;
+  --cursor-cross: #ffffff;
+  --cursor-ring: rgba(255, 255, 255, 0.3);
 }
 
 [data-theme='light'] {
@@ -26,6 +29,9 @@
   --toggle-bg: rgba(116, 10, 3, 0.08);
   --divider-color: rgba(0, 0, 0, 0.2);
   --gradient-circle-opacity: 0.45;
+  --accent-text: #{$secondary-color};
+  --cursor-cross: #1a1010;
+  --cursor-ring: rgba(26, 16, 16, 0.4);
 }
 
 *,
@@ -39,6 +45,10 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -127,12 +137,12 @@ h4 {
 }
 
 a {
-  color: var(--primary-color);
+  color: var(--accent-text);
   text-decoration: none;
   transition: color $transition-fast;
 
   &:hover {
-    color: var(--secondary-color);
+    color: var(--accent-text);
   }
 }
 

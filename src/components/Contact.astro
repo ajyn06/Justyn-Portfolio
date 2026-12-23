@@ -1,3 +1,7 @@
+---
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../data/site';
+---
+
 <section id="contact" class="contact-section">
   <div class="container">
     <div class="contact-wrapper" data-contact-wrapper>
@@ -14,7 +18,7 @@
       </div>
       <div class="contact-links" data-contact-links>
         <a 
-          href="https://www.linkedin.com/in/justyn-rayzel-rubante00/" 
+          href={LINKEDIN_URL} 
           target="_blank" 
           rel="noopener noreferrer" 
           class="contact-link"
@@ -30,7 +34,7 @@
         </a>
 
         <a 
-          href="mailto:justynrayzelrubante00@gmail.com" 
+          href={`mailto:${EMAIL}`} 
           class="contact-link"
           data-contact-link
         >
@@ -45,7 +49,7 @@
         </a>
 
         <a 
-          href="https://github.com/ajyn06" 
+          href={GITHUB_URL} 
           target="_blank" 
           rel="noopener noreferrer" 
           class="contact-link"
@@ -109,7 +113,7 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.15em;
-    color: $secondary-color;
+    color: var(--accent-text);
     margin-bottom: $spacing-4;
     position: relative;
     padding-left: $spacing-8;
@@ -176,11 +180,11 @@
 
       .link-arrow {
         transform: translateX(8px);
-        color: $secondary-color;
+        color: var(--accent-text);
       }
 
       .link-icon {
-        color: $secondary-color;
+        color: var(--accent-text);
         transform: scale(1.1);
       }
     }

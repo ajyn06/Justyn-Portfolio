@@ -1,48 +1,53 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+const iconFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/img/tech/*.png', { eager: true });
+
 interface TechItem {
   name: string;
   icon: string;
 }
 
 const languagesFrameworks: TechItem[] = [
-  { name: "JavaScript", icon: "/img/tech/js.png" },
-  { name: "TypeScript", icon: "/img/tech/ts.png" },
-  { name: "Python", icon: "/img/tech/python.png" },
-  { name: "Java", icon: "/img/tech/java.png" },
-  { name: "HTML5", icon: "/img/tech/html.png" },
-  { name: "React", icon: "/img/tech/react.png" },
-  { name: "Next.js", icon: "/img/tech/nextjs.png" },
-  { name: "React Native", icon: "/img/tech/reactnative.png" },
-  { name: "Express", icon: "/img/tech/expressjs.png" },
-  { name: "Astro", icon: "/img/tech/astro.png" },
+  { name: "JavaScript", icon: "../assets/img/tech/js.png" },
+  { name: "TypeScript", icon: "../assets/img/tech/ts.png" },
+  { name: "Python", icon: "../assets/img/tech/python.png" },
+  { name: "Java", icon: "../assets/img/tech/java.png" },
+  { name: "HTML5", icon: "../assets/img/tech/html.png" },
+  { name: "React", icon: "../assets/img/tech/react.png" },
+  { name: "Next.js", icon: "../assets/img/tech/nextjs.png" },
+  { name: "React Native", icon: "../assets/img/tech/reactnative.png" },
+  { name: "Express", icon: "../assets/img/tech/expressjs.png" },
+  { name: "Astro", icon: "../assets/img/tech/astro.png" },
 ];
 
 const databases: TechItem[] = [
-  { name: "PostgreSQL", icon: "/img/tech/postgresql.png" },
-  { name: "MongoDB", icon: "/img/tech/mongodb.png" },
-  { name: "MySQL", icon: "/img/tech/mysql.png" },
-  { name: "Prisma", icon: "/img/tech/prisma.png" },
-  { name: "Firebase", icon: "/img/tech/firebase.png" },
+  { name: "PostgreSQL", icon: "../assets/img/tech/postgresql.png" },
+  { name: "MongoDB", icon: "../assets/img/tech/mongodb.png" },
+  { name: "MySQL", icon: "../assets/img/tech/mysql.png" },
+  { name: "Prisma", icon: "../assets/img/tech/prisma.png" },
+  { name: "Firebase", icon: "../assets/img/tech/firebase.png" },
 ];
 
 const stylingUI: TechItem[] = [
-  { name: "CSS", icon: "/img/tech/CSS.png" },
-  { name: "SCSS", icon: "/img/tech/scss.png" },
-  { name: "Tailwind", icon: "/img/tech/tailwind.png" },
-  { name: "Shadcn", icon: "/img/tech/shadcn.png" },
-  { name: "GSAP", icon: "/img/tech/gsap.png" },
-  { name: "Framer Motion", icon: "/img/tech/framer.png" },
+  { name: "CSS", icon: "../assets/img/tech/CSS.png" },
+  { name: "SCSS", icon: "../assets/img/tech/scss.png" },
+  { name: "Tailwind", icon: "../assets/img/tech/tailwind.png" },
+  { name: "Shadcn", icon: "../assets/img/tech/shadcn.png" },
+  { name: "GSAP", icon: "../assets/img/tech/gsap.png" },
+  { name: "Framer Motion", icon: "../assets/img/tech/framer.png" },
 ];
 
 const tools: TechItem[] = [
-  { name: "Git", icon: "/img/tech/git.png" },
-  { name: "GitHub", icon: "/img/tech/github.png" },
-  { name: "Figma", icon: "/img/tech/figma.png" },
-  { name: "Postman", icon: "/img/tech/postman.png" },
-  { name: "Digital Ocean", icon: "/img/tech/do.png" },
-  { name: "Vercel", icon: "/img/tech/vercel.png" },
-  { name: "Webflow", icon: "/img/tech/webflow.png" },
-  { name: "Squarespace", icon: "/img/tech/squarespace.png" },
+  { name: "Git", icon: "../assets/img/tech/git.png" },
+  { name: "GitHub", icon: "../assets/img/tech/github.png" },
+  { name: "Figma", icon: "../assets/img/tech/figma.png" },
+  { name: "Postman", icon: "../assets/img/tech/postman.png" },
+  { name: "Digital Ocean", icon: "../assets/img/tech/do.png" },
+  { name: "Vercel", icon: "../assets/img/tech/vercel.png" },
+  { name: "Webflow", icon: "../assets/img/tech/webflow.png" },
+  { name: "Squarespace", icon: "../assets/img/tech/squarespace.png" },
 ];
 
 const allCategories = [
@@ -83,7 +88,7 @@ const allCategories = [
                   <div class="tech-icon-wrapper">
                     <div class="tech-icon-glow"></div>
                     <div class="tech-icon">
-                      <img src={tech.icon} alt={tech.name} loading="lazy" />
+                      <Image src={iconFiles[tech.icon].default} alt="" width={160} loading="lazy" />
                     </div>
                   </div>
                   <span class="tech-name">{tech.name}</span>
@@ -125,7 +130,7 @@ const allCategories = [
     display: inline-block;
     font-size: $font-size-sm;
     font-weight: 500;
-    color: $secondary-color;
+    color: var(--accent-text);
     text-transform: uppercase;
     letter-spacing: 0.2em;
     margin-bottom: $spacing-4;
@@ -517,7 +522,7 @@ const allCategories = [
 
         if (name) {
           gsap.to(name, {
-            color: '#9b1a10',
+            color: 'var(--accent-text)',
             duration: 0.3
           });
         }

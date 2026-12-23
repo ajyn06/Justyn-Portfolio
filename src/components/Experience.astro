@@ -12,25 +12,25 @@ const experiences: ExperienceItem[] = [
   {
     year: "Jun 2024 - Jun 2025",
     title: "Full-Stack Developer",
-    company: "Alabang, Muntinlupa",
-    location: "Hybrid",
+    company: "FiveTwenty I.T. Services",
+    location: "Alabang, Muntinlupa · Hybrid",
     description: "Developed and maintained enterprise systems, including a company timekeeping system, while collaborating with a team in an Agile environment.",
-    tags: ["Express", "React", "Typescript", "Prisma", "PostgreSQL", "Digital Ocean", "Jest", "Docker", "Shadcn"]
+    tags: ["Express", "React", "TypeScript", "Prisma", "PostgreSQL", "Digital Ocean", "Jest", "Docker", "Shadcn"]
   },
   {
     year: "2023 - 2025",
     title: "Freelance Developer",
     company: "Self-Employed",
     location: "Remote",
-    description: "design user-friendly website layouts in Figma and build responsive sites using Squarespace and Webflow. Developed and deploy full-stack web applications, managing both front-end and back-end functionality while enhancing user experience with smooth animations and interactive features.",
+    description: "Designed user-friendly website layouts in Figma and built responsive sites using Squarespace and Webflow. Developed and deployed full-stack web applications, managing both front-end and back-end functionality while enhancing user experience with smooth animations and interactive features.",
     tags: ["React","React Native", "Next.js", "Supabase", "MongoDB", "GSAP", "Framer Motion", "Webflow", "Squarespace", "Figma", "Vercel", "Tailwind CSS", "SCSS"]
   },
   {
     year: "2021 - 2025",
     title: "Student Project",
     company: "Cavite State University Bacoor City Campus",
-    description: "developed an automated system for standardized psychological tests with support for online assessments and OMR-based scoring. Worked with multiple programming languages and frameworks, applying core development principles to create functional and efficient systems.",
-    tags: ["Java","JavaScript", "TypeScript", "Python", "OpenCV", "Django", "Flutter", "Firebase", "mySQL", "Git", "GitHub", "PostgreSQL", "Unity", "C#"]
+    description: "Developed an automated system for standardized psychological tests with support for online assessments and OMR-based scoring. Worked with multiple programming languages and frameworks, applying core development principles to create functional and efficient systems.",
+    tags: ["Java","JavaScript", "TypeScript", "Python", "OpenCV", "Django", "Flutter", "Firebase", "MySQL", "Git", "GitHub", "PostgreSQL", "Unity", "C#"]
   },
   {
     year: "2020",
@@ -213,7 +213,7 @@ const experiences: ExperienceItem[] = [
   .experience-year {
     display: inline-block;
     font-size: $font-size-sm;
-    color: $secondary-color;
+    color: var(--accent-text);
     font-weight: 500;
     margin-bottom: $spacing-2;
   }
@@ -228,7 +228,7 @@ const experiences: ExperienceItem[] = [
   }
 
   .timeline-item:hover .experience-role {
-    color: $secondary-color;
+    color: var(--accent-text);
   }
 
   .experience-company {

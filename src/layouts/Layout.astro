@@ -7,7 +7,10 @@ interface Props {
   description?: string;
 }
 
-const { title, description = "Justyn's Portfolio - Web Developer & Designer" } = Astro.props;
+const { title, description = "Justyn Rubante is a web developer who builds responsive websites, admin systems, and user-friendly interfaces." } = Astro.props;
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const previewImage = new URL('/og-image.jpg', Astro.site);
 ---
 
 <!doctype html>
@@ -16,8 +19,18 @@ const { title, description = "Justyn's Portfolio - Web Developer & Designer" } =
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={previewImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Justyn Rubante, Web Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/svg+xml" href="/img/JR-logo-light.png" />
+    <link rel="icon" type="image/png" href="/img/JR-logo-light.png" />
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,8 +47,16 @@ const { title, description = "Justyn's Portfolio - Web Developer & Designer" } =
         if (saved === 'light') {
           document.documentElement.setAttribute('data-theme', 'light');
         }
-        document.documentElement.style.overflow = 'hidden';
-        document.body.style.overflow = 'hidden';
+        let introSeen = false;
+        try {
+          introSeen = sessionStorage.getItem('introSeen') === 'true';
+          sessionStorage.setItem('introSeen', 'true');
+        } catch {}
+        if (introSeen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.setAttribute('data-skip-intro', '');
+        } else {
+          document.documentElement.style.overflow = 'hidden';
+        }
       })();
     </script>
   </head>
@@ -57,7 +78,7 @@ const { title, description = "Justyn's Portfolio - Web Developer & Designer" } =
     <Cursor />
     
     <script>
-      import { initAnimations, initHeroAnimation, initBackgroundAnimation, initThemeToggle, initScrollProgress, initIntroAnimation } from '../scripts/animations';
+      import { initAnimations, initHeroAnimation, initBackgroundAnimation, initThemeToggle, initScrollProgress, initIntroAnimation, applyReducedMotion } from '../scripts/animations';
       
       document.addEventListener('DOMContentLoaded', () => {
         initIntroAnimation(() => {
@@ -66,6 +87,7 @@ const { title, description = "Justyn's Portfolio - Web Developer & Designer" } =
           initBackgroundAnimation();
           initThemeToggle();
           initScrollProgress();
+          applyReducedMotion();
         });
       });
     </script>

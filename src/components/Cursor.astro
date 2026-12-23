@@ -34,14 +34,14 @@
 
 
   :global(*) {
-    @media (min-width: 1024px) {
+    @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
       cursor: none !important;
     }
   }
 
   :global(html),
   :global(body) {
-    @media (min-width: 1024px) {
+    @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
       cursor: none !important;
     }
   }
@@ -55,9 +55,10 @@
     height: 100%;
     z-index: 99999;
     overflow: hidden;
+    display: none;
 
-    @media (max-width: 1023px) {
-      display: none !important;
+    @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      display: block;
     }
   }
 
@@ -91,8 +92,9 @@
     &__h,
     &__v {
       position: absolute;
-      background: white;
+      background: var(--cursor-cross);
       border-radius: 2px;
+      transition: background-color 0.3s ease;
     }
 
     &__h {
@@ -116,12 +118,27 @@
     position: fixed;
     width: 60px;
     height: 60px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid var(--cursor-ring);
     border-radius: 50%;
     transform: translate(-50%, -50%);
     z-index: 100001;
     opacity: 0;
     transition: border-color 0.3s ease;
+  }
+
+  .is-hovering {
+    .cursor-cross__h,
+    .cursor-cross__v {
+      background: var(--accent-text);
+    }
+
+    .cursor-ring {
+      border-color: var(--accent-text);
+    }
+  }
+
+  .is-on-card .cursor-ring {
+    border-color: var(--accent-text);
   }
 
   .cursor-particles {
@@ -156,7 +173,10 @@
     const particlesContainer = document.querySelector('[data-cursor-particles]') as HTMLElement;
     const cursorPath = document.querySelector('[data-cursor-path]') as SVGPathElement;
 
-    if (!container || !blob || window.innerWidth < 1024) return;
+    const usesCustomCursor = window.matchMedia(
+      '(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+    ).matches;
+    if (!container || !blob || !usesCustomCursor) return;
 
     let mouseX = 0;
     let mouseY = 0;
@@ -362,16 +382,12 @@
     hoverTargets.forEach((target) => {
       target.addEventListener('mouseenter', () => {
         isHovering = true;
+        container.classList.add('is-hovering');
 
         gsap.to(cross, {
           scale: 1.5,
           duration: 0.4,
           ease: 'elastic.out(1, 0.5)',
-        });
-
-        gsap.to('.cursor-cross__h, .cursor-cross__v', {
-          background: '#9b1a10',
-          duration: 0.3,
         });
 
         gsap.to(blob, {
@@ -382,7 +398,6 @@
 
         gsap.to(ring, {
           scale: 1.8,
-          borderColor: 'rgba(155, 26, 16, 0.5)',
           duration: 0.4,
           ease: 'power2.out',
         });
@@ -390,17 +405,13 @@
 
       target.addEventListener('mouseleave', () => {
         isHovering = false;
+        container.classList.remove('is-hovering');
 
         gsap.to(cross, {
           scale: 1,
           rotation: 0,
           duration: 0.3,
           ease: 'power2.out',
-        });
-
-        gsap.to('.cursor-cross__h, .cursor-cross__v', {
-          background: 'white',
-          duration: 0.3,
         });
 
         gsap.to(blob, {
@@ -411,7 +422,6 @@
 
         gsap.to(ring, {
           scale: 1,
-          borderColor: 'rgba(255, 255, 255, 0.3)',
           duration: 0.3,
         });
       });
@@ -420,6 +430,7 @@
     const projectCards = document.querySelectorAll('[data-project-card]');
     projectCards.forEach((card) => {
       card.addEventListener('mouseenter', () => {
+        container.classList.add('is-on-card');
         gsap.to(cross, {
           scale: 2,
           rotation: 45,
@@ -430,12 +441,12 @@
         gsap.to(ring, {
           scale: 2.5,
           borderWidth: 2,
-          borderColor: '#9b1a10',
           duration: 0.4,
         });
       });
 
       card.addEventListener('mouseleave', () => {
+        container.classList.remove('is-on-card');
         gsap.to(cross, {
           scale: 1,
           rotation: 0,
@@ -445,7 +456,6 @@
         gsap.to(ring, {
           scale: 1,
           borderWidth: 1,
-          borderColor: 'rgba(255, 255, 255, 0.3)',
           duration: 0.3,
         });
       });
@@ -468,7 +478,7 @@
       });
     });
 
-    const magneticElements = document.querySelectorAll('button, .contact-link, .social-link, .nav-link');
+    const magneticElements = document.querySelectorAll('button:not(.indicator), .contact-link, .social-link, .nav-link');
     magneticElements.forEach((element) => {
       element.addEventListener('mousemove', (e: Event) => {
         const mouseEvent = e as MouseEvent;

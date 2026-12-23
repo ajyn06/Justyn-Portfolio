@@ -184,7 +184,7 @@ const navLinks = [
     }
 
     &:hover {
-      color: var(--primary-color);
+      color: var(--accent-text);
       text-shadow: 0 0 12px rgba(116, 10, 3, 0.35);
 
       &::before {
@@ -319,6 +319,13 @@ const navLinks = [
 <script>
   const mobileToggle = document.querySelector('.mobile-toggle');
   const navLinks = document.querySelector('.nav-links');
+
+  const closeMenu = () => {
+    mobileToggle?.setAttribute('aria-expanded', 'false');
+    navLinks?.classList.remove('active');
+  };
+
+  navLinks?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 
   mobileToggle?.addEventListener('click', () => {
     const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';

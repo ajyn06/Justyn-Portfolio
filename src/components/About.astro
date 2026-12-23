@@ -1,3 +1,9 @@
+---
+import { Image } from 'astro:assets';
+import collegeImage from '../assets/img/CVSUB.jpg';
+import highSchoolImage from '../assets/img/CELP.jpg';
+---
+
 <section id="about" class="about-section">
   <div class="about-container">
     <div class="about-left" data-about="content">
@@ -23,7 +29,7 @@
             <h3 class="education-degree">Bachelor of Science in Computer Science</h3>
             <p class="education-school">Cavite State University Bacoor City Campus</p>
             <div class="education-image-wrapper">
-              <img src="/img/CVSUB.jpg" alt="Cavite State University Bacoor City Campus" class="education-image" loading="lazy" />
+              <Image src={collegeImage} width={1000} alt="Cavite State University Bacoor City Campus" class="education-image" loading="lazy" />
             </div>
           </div>
         </div>
@@ -35,7 +41,7 @@
             <h3 class="education-degree">STEM (Science, Technology, Engineering, and Mathematics)</h3>
             <p class="education-school">Centro Escolar Las Piñas</p>
             <div class="education-image-wrapper">
-              <img src="/img/CELP.jpg" alt="Centro Escolar Las Piñas" class="education-image" loading="lazy" />
+              <Image src={highSchoolImage} width={1000} alt="Centro Escolar Las Piñas" class="education-image" loading="lazy" />
             </div>
           </div>
         </div>
@@ -191,7 +197,7 @@
   }
 
   .highlight {
-    color: $primary-color;
+    color: var(--accent-text);
     font-weight: 500;
     position: relative;
     
@@ -350,7 +356,7 @@
     }
 
     .education-degree {
-      color: $primary-color;
+      color: var(--accent-text);
     }
 
     .education-school {

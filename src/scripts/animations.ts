@@ -3,9 +3,29 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const INTRO_SECONDS = 1.5;
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Looping animations are removed and one-off reveals finish almost instantly.
+export function applyReducedMotion(): void {
+  if (!prefersReducedMotion) return;
+
+  gsap.globalTimeline.getChildren().forEach((animation) => {
+    if (animation.repeat() === -1) animation.kill();
+  });
+  gsap.globalTimeline.timeScale(100);
+}
+
 export function initIntroAnimation(onComplete: () => void): void {
   const intro = document.getElementById('intro');
   if (!intro) {
+    onComplete();
+    return;
+  }
+
+  if (document.documentElement.hasAttribute('data-skip-intro')) {
+    intro.remove();
     onComplete();
     return;
   }
@@ -20,7 +40,6 @@ export function initIntroAnimation(onComplete: () => void): void {
   const tl = gsap.timeline({
     onComplete: () => {
       document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
       intro.remove();
       onComplete();
     }
@@ -92,6 +111,8 @@ export function initIntroAnimation(onComplete: () => void): void {
     duration: 0.6,
     ease: 'power3.inOut'
   }, '-=0.2');
+
+  tl.timeScale(tl.duration() / INTRO_SECONDS);
 }
 
 export function initAnimations(): void {
@@ -230,7 +251,8 @@ export function initHeroAnimation(): void {
   gsap.set('[data-hero="buttons"]', { opacity: 0, y: 20 });
   gsap.set('[data-hero="cv"]', { opacity: 0, y: 20 });
 
-  if (typingText) {
+  if (typingText && !prefersReducedMotion) {
+    typingText.textContent = '';
     let charIndex = 0;
     const typeCharacter = () => {
       if (charIndex < nameToType.length) {
@@ -525,7 +547,7 @@ export function initAboutAnimation(): void {
 
           if (degree) {
             gsap.to(degree, {
-              color: '#740A03',
+              color: 'var(--accent-text)',
               duration: 0.3,
               ease: 'power2.out',
             });
